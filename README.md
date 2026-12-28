@@ -133,6 +133,7 @@ It does not isolate anything by itself: it hands isolation to a runtime such as 
 | **Docker Sandboxes** | MicroVM-based sandboxes for coding agents on a developer machine (Claude Code, Codex, Gemini CLI, Kiro and others). Each sandbox has its own Docker daemon, filesystem and network, so the agent can build containers without touching the host. |
 | **NVIDIA OpenShell** | Apache 2.0 sandboxed runtime that sits between an agent and the infrastructure beneath it, controlling how it executes, what it can reach and where inference calls go. NemoClaw builds on it to run OpenClaw assistants. Early-stage: check current maturity. |
 | **E2B** | Cloud sandbox service for AI agents, built on Firecracker microVMs, with SDKs for running agent-generated code. Verify the current licensing and self-hosting options for your needs. |
+| **WebAssembly runtimes (Wasmtime, CNCF wasmCloud)** | Run a tool or MCP server compiled to WebAssembly instead of a container. The code has no raw access to system calls and reaches only the interfaces the host links in. wasmCloud (Apache 2.0, CNCF Incubating) is a multi-tenant sandbox that builds on Wasmtime and can schedule components on Kubernetes. There is no shell or package manager inside, so coding agents that need a full Linux environment still need a container or microVM. |
 
 ### This gets easier in the cloud
 
